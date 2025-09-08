@@ -1,72 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>✨ IoT Dashboard by @doycodes</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>✨ Thermonova System</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="LYiq7d4uVcT4XlX0ZYWdZ";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    }
-
-    .doy-card {
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid rgba(74, 222, 128, 0.1);
-      backdrop-filter: blur(10px);
-      transition: all 0.3s ease;
-    }
-    
-    .doy-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(74, 222, 128, 0.3);
-    }
-
-    .doy-pill {
-      transition: all 0.3s ease;
-    }
-
-    .doy-pill:hover {
-      background: rgba(74, 222, 128, 0.1) !important;
-    }
-
-    .doy-pill.active {
-      background: linear-gradient(90deg, rgba(74, 222, 128, 0.2) 0%, rgba(74, 222, 128, 0) 100%);
-      border-left: 3px solid #4ade80;
-    }
-
-    .doy-badge {
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0% {
-        transform: scale(1);
-        opacity: 1;
-      }
-
-      50% {
-        transform: scale(1.05);
-        opacity: 0.7;
-      }
-
-      100% {
-        transform: scale(1);
-        opacity: 1;
-      }
-    }
-
-    .signature {
-      font-family: 'Brush Script MT', cursive;
-      color: #4ade80;
-    }
+    body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg,#0f172a 0%,#1e293b 100%); }
+    .doy-card { background: rgba(15,23,42,0.7); border:1px solid rgba(74,222,128,0.1); backdrop-filter: blur(10px); transition: all .3s ease; }
+    .doy-card:hover{ transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,.2), 0 0 0 1px rgba(74,222,128,.3); }
+    .doy-pill{ transition: all .3s ease; }
+    .doy-pill:hover{ background: rgba(74,222,128,.1) !important; }
+    .doy-pill.active{ background: linear-gradient(90deg, rgba(74,222,128,.2) 0%, rgba(74,222,128,0) 100%); border-left:3px solid #4ade80; }
+    .doy-badge { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.7}100%{transform:scale(1);opacity:1} }
+    .signature{ font-family: 'Brush Script MT', cursive; color:#4ade80; }
+    /* small helper to dim a card when offline */
+    .offline { opacity: 0.5; filter: grayscale(.2); }
   </style>
 </head>
-
 <body class="text-gray-100">
   <div class="min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-6xl rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-xl bg-gradient-to-br from-gray-900 to-gray-800 border border-gray-700/50">
@@ -77,133 +34,223 @@
             <i class="fas fa-heart text-green-400 text-xl"></i>
           </div>
           <h2 class="text-xl font-bold text-white">
-            IoT<span class="text-green-400">Dash</span>
+            Thermonova<span class="text-green-400"> System</span>
           </h2>
         </div>
-
         <nav class="space-y-2">
           <a href="#" class="doy-pill active flex items-center space-x-3 px-4 py-3 rounded-lg text-white">
             <i class="fas fa-fire text-green-400 w-5"></i>
             <span>Live Data</span>
-            <span class="ml-auto text-xs bg-green-900/30 text-green-400 px-2 py-1 rounded-full doy-badge">Hot</span>
+            <span class="ml-auto text-xs bg-green-900/30 text-green-400 px-2 py-1 rounded-full doy-badge">Live</span>
           </a>
           <a href="#" class="doy-pill flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white">
             <i class="fas fa-cogs w-5"></i>
             <span>Settings</span>
           </a>
-          <a href="#" class="doy-pill flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white">
-            <i class="fas fa-history w-5"></i>
-            <span>History</span>
-          </a>
         </nav>
-
         <div class="mt-auto pt-8">
           <div class="text-xs text-gray-400 text-center">
             Crafted with <i class="fas fa-heart text-red-400 mx-1"></i> by
-            <span class="signature">@doycodes</span>
+            <span class="signature">Thermonova Team</span>
           </div>
         </div>
       </aside>
 
-      <!-- Main Content -->
+      <!-- Main -->
       <main class="flex-1 p-6 md:p-8">
-        <!-- Header -->
         <header class="mb-8">
-          <h1 class="text-2xl md:text-3xl font-bold text-white">
-            Welcome to <span class="text-green-400">Your IoT Dashboard</span>
-          </h1>
-          <p class="text-gray-400 mt-2">
-            Simple monitoring with powerful insights • Made with love by @doycodes
-          </p>
+          <h1 class="text-2xl md:text-3xl font-bold text-white">Thermonova <span class="text-green-400">System</span> Dashboard</h1>
+          <p class="text-gray-400 mt-2">Monitor Temperature, Humidity, Water Level & Relay • Powered by <b>Blynk</b></p>
         </header>
 
-        <!-- Cards -->
+        <!-- top cards -->
         <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- Temperature Card -->
-          <div class="doy-card rounded-xl p-6">
+          <div id="card-temp" class="doy-card rounded-xl p-6">
             <div class="flex items-center justify-between mb-4">
-              <h2 class="text-sm font-medium text-gray-400">
-                <i class="fas fa-thermometer-half text-red-400 mr-2"></i>
-                TEMPERATURE
-              </h2>
-              <i class="fas fa-sync-alt text-gray-500 animate-spin" id="temp-loading"></i>
+              <h2 class="text-sm font-medium text-gray-400"><i class="fas fa-thermometer-half text-red-400 mr-2"></i>TEMPERATURE</h2>
+              <i id="temp-loading" class="fas fa-sync-alt text-gray-500 animate-spin" style="display:none"></i>
             </div>
-            <p id="temperature" class="text-4xl font-bold text-white mb-1">24.5°C</p>
-            <p class="text-xs text-gray-400">
-              <i class="far fa-clock mr-1"></i>
-              Updated: <span id="timestamp">Just now</span>
-            </p>
+            <p id="temperature" class="text-4xl font-bold text-white mb-1">-- °C</p>
+            <p class="text-xs text-gray-400"><i class="far fa-clock mr-1"></i> Updated: <span id="timestamp">--</span></p>
           </div>
 
-          <!-- Humidity Card -->
-          <div class="doy-card rounded-xl p-6">
+          <div id="card-hum" class="doy-card rounded-xl p-6">
             <div class="flex items-center justify-between mb-4">
-              <h2 class="text-sm font-medium text-gray-400">
-                <i class="fas fa-tint text-blue-400 mr-2"></i>
-                HUMIDITY
-              </h2>
-              <span class="text-xs bg-blue-900/30 text-blue-400 px-2 py-1 rounded-full">Stable</span>
+              <h2 class="text-sm font-medium text-gray-400"><i class="fas fa-tint text-blue-400 mr-2"></i>HUMIDITY</h2>
+              <span class="text-xs bg-blue-900/30 text-blue-400 px-2 py-1 rounded-full">Live</span>
             </div>
-            <p id="humidity" class="text-4xl font-bold text-blue-300 mb-1">65%</p>
-            <p class="text-xs text-gray-400">
-              <i class="fas fa-info-circle mr-1"></i>
-              Ideal range: 40-70%
-            </p>
+            <p id="humidity" class="text-4xl font-bold text-blue-300 mb-1">-- %</p>
+            <p class="text-xs text-gray-400"><i class="fas fa-info-circle mr-1"></i> Ideal range: 40-70%</p>
           </div>
 
-          <!-- Status Card -->
-          <div class="doy-card rounded-xl p-6">
+          <div id="card-water" class="doy-card rounded-xl p-6">
             <div class="flex items-center justify-between mb-4">
-              <h2 class="text-sm font-medium text-gray-400">
-                <i class="fas fa-plug text-green-400 mr-2"></i>
-                DEVICE STATUS
-              </h2>
-              <div class="flex items-center">
-                <div class="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></div>
-                <span class="text-xs text-green-400">Online</span>
-              </div>
+              <h2 class="text-sm font-medium text-gray-400"><i class="fas fa-water text-cyan-400 mr-2"></i>WATER LEVEL</h2>
+              <span class="text-xs bg-cyan-900/30 text-cyan-300 px-2 py-1 rounded-full">Sensor</span>
             </div>
-            <p class="text-xl font-bold text-white">ESP32</p>
-            <p class="text-xs text-gray-400 mt-1">
-              <i class="fas fa-code-branch mr-1"></i>
-              Firmware: v2.1.8
-            </p>
+            <p id="waterLevel" class="text-4xl font-bold text-white mb-1">-- %</p>
+            <p class="text-xs text-gray-400"><i class="fas fa-info-circle mr-1"></i> Ultrasonic HC-SR04 (mapped)</p>
           </div>
         </section>
 
-        <!-- Signature Section -->
+        <!-- extra cards -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+          <div id="card-threshold" class="doy-card rounded-xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-sm font-medium text-gray-400"><i class="fas fa-sliders-h text-green-400 mr-2"></i>TEMPERATURE THRESHOLD</h2>
+              <span class="text-xs bg-green-900/30 text-green-400 px-2 py-1 rounded-full">Setting</span>
+            </div>
+            <p id="threshold" class="text-4xl font-bold text-green-300 mb-1">-- °C</p>
+            <p class="text-xs text-gray-400"><i class="fas fa-info-circle mr-1"></i> Device cooling activates above this value</p>
+          </div>
+
+          <div id="card-relay" class="doy-card rounded-xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-sm font-medium text-gray-400"><i class="fas fa-bolt text-yellow-400 mr-2"></i>RELAY STATUS</h2>
+              <span class="text-xs bg-yellow-900/30 text-yellow-400 px-2 py-1 rounded-full">Output</span>
+            </div>
+            <p id="relayStatus" class="text-4xl font-bold text-yellow-300 mb-1">--</p>
+            <p class="text-xs text-gray-400"><i class="fas fa-info-circle mr-1"></i> Relay indicates cooling device ON/OFF</p>
+          </div>
+        </section>
+
         <div class="mt-10 pt-6 border-t border-gray-700/30 text-center">
-          <p class="text-xs text-gray-500">
-            This dashboard was carefully crafted by
-            <span class="signature">@doycodes</span> •
-            Not just code, but <i class="fas fa-heart text-red-400 mx-1"></i> passion
-          </p>
+          <p class="text-xs text-gray-500">This dashboard is brought to you by <span class="signature">Thermonova Team</span> • Connected to <span class="text-green-400">Blynk Cloud</span></p>
         </div>
       </main>
     </div>
   </div>
 
   <script>
-    async function fetchData() {
+    // -------------------------
+    // Put your real token here:
+    // -------------------------
+    const BLYNK_TOKEN = "J8iQWaoA1gz7h9_9_LIfyTYOSM0dZI-Q";
+
+    // virtual pins
+    const VPIN_TEMP = "V0";
+    const VPIN_HUM = "V1";
+    const VPIN_WATER = "V2";
+    const VPIN_THRESHOLD = "V5";
+    const VPIN_RELAY = "V6";
+
+    // fetch single virtual pin (returns string or null)
+    async function fetchV(pin) {
+      if (!BLYNK_TOKEN || BLYNK_TOKEN === "YOUR_BLYNK_AUTH_TOKEN") {
+        console.warn("BLYNK_TOKEN not replaced. Replace BLYNK_TOKEN with your real token.");
+        return null;
+      }
+      const url = `https://blynk.cloud/external/api/get?token=${encodeURIComponent(BLYNK_TOKEN)}&${encodeURIComponent(pin)}`;
       try {
-        const response = await fetch('read.php');
-        if (!response.ok) throw new Error("Gagal fetch data");
-        const data = await response.json();
-
-        document.getElementById('temperature').textContent = data.temperature;
-        document.getElementById('humidity').textContent = data.humidity;
-        document.getElementById('timestamp').textContent = data.timestamp;
-
-      } catch (error) {
-        console.error("Error:", error);
-        document.getElementById('status').textContent = "Error!";
+        const res = await fetch(url);
+        if (!res.ok) {
+          console.warn(`Blynk fetch for ${pin} returned ${res.status} ${res.statusText}`);
+          return null;
+        }
+        const t = await res.text();
+        // blynk returns e.g. "23.4" or "null"
+        if (t === "null" || t === "") return null;
+        return t;
+      } catch (err) {
+        console.error("Network error fetching", pin, err);
+        return null;
       }
     }
 
-    setInterval(fetchData, 1000);
+    // safe class toggle for relay status (removes previous color classes)
+    function setRelayStatusText(text, colorClass) {
+      const el = document.getElementById('relayStatus');
+      // remove possible color classes we might have used
+      el.classList.remove('text-green-400','text-red-400','text-yellow-300','text-gray-400','text-white');
+      el.classList.add('text-4xl','font-bold');
+      if (colorClass) el.classList.add(colorClass);
+      el.textContent = text;
+    }
 
+    // update individual UI items (so failures don't wipe everything)
+    function updateTemperature(t) {
+      const el = document.getElementById('temperature');
+      if (t == null) {
+        el.textContent = '-- °C';
+        document.getElementById('card-temp').classList.add('offline');
+      } else {
+        el.textContent = Number(t).toFixed(1) + ' °C';
+        document.getElementById('card-temp').classList.remove('offline');
+      }
+    }
+    function updateHumidity(h) {
+      const el = document.getElementById('humidity');
+      if (h == null) {
+        el.textContent = '-- %';
+        document.getElementById('card-hum').classList.add('offline');
+      } else {
+        el.textContent = Number(h).toFixed(0) + ' %';
+        document.getElementById('card-hum').classList.remove('offline');
+      }
+    }
+    function updateWater(w) {
+      const el = document.getElementById('waterLevel');
+      if (w == null) {
+        el.textContent = '-- %';
+        document.getElementById('card-water').classList.add('offline');
+      } else {
+        el.textContent = Number(w).toFixed(0) + ' %';
+        document.getElementById('card-water').classList.remove('offline');
+      }
+    }
+    function updateThreshold(th) {
+      const el = document.getElementById('threshold');
+      if (th == null) el.textContent = '-- °C';
+      else el.textContent = Number(th).toFixed(1) + ' °C';
+    }
+
+    async function fetchData() {
+      document.getElementById('temp-loading').style.display = 'inline-block';
+      try {
+        // fetch in parallel but handle each individually
+        const pTemp = fetchV(VPIN_TEMP);
+        const pHum = fetchV(VPIN_HUM);
+        const pWater = fetchV(VPIN_WATER);
+        const pThreshold = fetchV(VPIN_THRESHOLD);
+        const pRelay = fetchV(VPIN_RELAY);
+
+        const [temp, hum, water, threshold, relay] = await Promise.all([pTemp,pHum,pWater,pThreshold,pRelay]);
+
+        // update UI per value
+        updateTemperature(temp);
+        updateHumidity(hum);
+        updateWater(water);
+        updateThreshold(threshold);
+
+        // relay: expect "0" or "1" or null
+        if (relay === "1") {
+          setRelayStatusText("ON", "text-green-400");
+          document.getElementById('card-relay').classList.remove('offline');
+        } else if (relay === "0") {
+          setRelayStatusText("OFF", "text-red-400");
+          document.getElementById('card-relay').classList.remove('offline');
+        } else {
+          setRelayStatusText("--", "text-gray-400");
+          document.getElementById('card-relay').classList.add('offline');
+        }
+
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+      } catch (err) {
+        console.error("Unexpected error in fetchData:", err);
+      } finally {
+        document.getElementById('temp-loading').style.display = 'none';
+      }
+    }
+
+    // run every 2s
+    setInterval(fetchData, 2000);
     fetchData();
+
+    // QUICK DEBUG TIP:
+    // If nothing updates, open browser DevTools (F12) -> Console and Network.
+    // Try running in Console:
+    //   fetch('https://blynk.cloud/external/api/get?token=YOUR_TOKEN&V0').then(r=>r.text()).then(console.log).catch(console.error)
+    // This will show if the token or endpoint responds.
   </script>
 </body>
-
 </html>
